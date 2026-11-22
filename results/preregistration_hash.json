@@ -2,5 +2,13 @@
   "file": "experiments/preregistration.md",
   "sha256": "800cae89128d0c8002009bc5fe3d3614c3e9f4e7328fc7c75dfcc136a29806ce",
   "registered_on": "2026-11-22",
-  "version": 1
+  "version": 1,
+  "amendments": [
+    {
+      "file": "experiments/preregistration_amendment_1.md",
+      "sha256": "26f59fde44a1098c41e70d5c86a772e55df19aece9058644615c69c25121cc4d",
+      "registered_on": "2026-11-22",
+      "change": "spending function, per-side Lan-DeMets O'Brien-Fleming form"
+    }
+  ]
 }

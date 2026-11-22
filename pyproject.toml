@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tickmark_analytics"
+version = "0.1.0"
+description = "Pre-registered A/B test design with a sequential read-out, proven on the Upworthy archive, and a metric tree with a dashboard for tickmarklabs.io"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Avinash Nagarajan" }]
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.1",
+    "scipy==1.18.1",
+    "statsmodels==0.15.0",
+    "duckdb==2.0.1",
+    "pyyaml==6.0.4",
+    "jinja2==3.1.6",
+    "matplotlib==3.11.2",
+    "httpx==0.28.1",
+    "python-dotenv==1.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tickmark_analytics = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120

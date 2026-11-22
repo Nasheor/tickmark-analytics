@@ -1,0 +1,7 @@
+{
+  "verified": false,
+  "verified_on": null,
+  "sources": [],
+  "note": "This repository makes no paid model call. The spend cap is 0 euro (spec G13). costcap.py is kept so that any future paid call is refused while verified is false.",
+  "usd_per_mtok": {}
+}

@@ -1,0 +1,83 @@
+{
+  "label": "fixture, not a live result",
+  "stop_look": 4,
+  "stop_reason": "efficacy boundary crossed",
+  "boundary_at_stop": 2.2898,
+  "visits_a": 3149,
+  "visits_b": 3149,
+  "rate_a_pct": 10.26,
+  "rate_b_pct": 12.38,
+  "effect_pp": 1.97,
+  "effect_relative_pct": 19.2,
+  "rci95_pp": [
+    0.14,
+    3.79
+  ],
+  "effect_unadjusted_pp": 2.13,
+  "z_unadjusted": 2.665,
+  "z_cuped": 2.47,
+  "cuped_variance_reduction_pct": 0.64,
+  "guardrails": {
+    "page_load_p75": {
+      "A": 1240.0,
+      "B": 1275.0,
+      "limit": "B at most 10 % above A",
+      "status": "ok"
+    },
+    "bounce_proxy": {
+      "A": 41.0,
+      "B": 42.5,
+      "limit": "B at most 5 points above A",
+      "status": "ok"
+    },
+    "record_freshness": {
+      "max_minutes": 9.0,
+      "limit": "at most 30 minutes",
+      "status": "ok"
+    }
+  },
+  "decision": "ship B",
+  "looks": [
+    {
+      "look": 1,
+      "visits_per_arm": 788,
+      "z_cuped": -2.27,
+      "boundary": 4.8769
+    },
+    {
+      "look": 2,
+      "visits_per_arm": 1575,
+      "z_cuped": 0.434,
+      "boundary": 3.357
+    },
+    {
+      "look": 3,
+      "visits_per_arm": 2362,
+      "z_cuped": 1.554,
+      "boundary": 2.6803
+    },
+    {
+      "look": 4,
+      "visits_per_arm": 3149,
+      "z_cuped": 2.47,
+      "boundary": 2.2898
+    }
+  ],
+  "design": {
+    "p0": 0.1,
+    "mde_relative": 0.2,
+    "alpha": 0.05,
+    "power": 0.8,
+    "looks": 5,
+    "n_per_arm": 3936,
+    "boundary": [
+      4.8769,
+      3.357,
+      2.6803,
+      2.2898,
+      2.031
+    ]
+  },
+  "seed": 7,
+  "true_relative_effect": 0.2
+}

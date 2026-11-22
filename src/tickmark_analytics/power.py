@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import asdict, dataclass
+from functools import lru_cache
 
 import numpy as np
 from scipy import stats
@@ -59,6 +60,7 @@ class Design:
         return asdict(self)
 
 
+@lru_cache(maxsize=256)
 def design(p0: float = P0_PLANNING, mde_relative: float = MDE_RELATIVE, alpha: float = ALPHA,
            power: float = POWER, looks: int = LOOKS) -> Design:
     t = np.arange(1, looks + 1) / looks

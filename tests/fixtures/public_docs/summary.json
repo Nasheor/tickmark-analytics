@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-11-20T13:00:00Z",
+  "synthetic": true,
+  "note": "fixture, made-up numbers",
+  "live_since": "2026-11-01",
+  "books": {
+    "all": {
+      "start_equity": 1000.0,
+      "equity": 1080.0,
+      "trades": 40,
+      "return_pct": 8.0,
+      "closed_today_usdt": -5.5,
+      "closed_today_pct": -0.51,
+      "wins": 24,
+      "losses": 16,
+      "win_rate_pct": 60.0,
+      "profit_factor": 1.67,
+      "avg_win_usdt": 8.33,
+      "avg_loss_usdt": -7.5,
+      "avg_pct_margin": 4.0,
+      "max_dd_pct": 0.98,
+      "max_dd_usdt": 10.0
+    },
+    "book_a": {
+      "start_equity": 500.0,
+      "equity": 540.0,
+      "trades": 20
+    },
+    "book_b": {
+      "start_equity": 500.0,
+      "equity": 540.0,
+      "trades": 20
+    }
+  }
+}

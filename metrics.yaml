@@ -1,0 +1,131 @@
+# Metric tree for the public trading record on tickmarklabs.io.
+# Every formula below is implemented once, in src/tickmark_analytics/metrics.py, under the same name.
+# The dashboard footer prints the sha256 of this file.
+# <book> is a book key of the documents (all is every book together). Trade-row metrics use the listed rows.
+# Guardrail limits are proposals for Avinash to confirm. direction down means lower is better, so a value above
+# the limit breaches it. direction up means higher is better, so a value below the limit breaches it.
+version: 1
+north_star:
+  name: return_pct
+  book: all
+  period: since live_since
+metrics:
+  - name: return_pct
+    role: north star
+    formula: 100 × (last equity point − base) ÷ base, base = start_equity for the period since live_since, else the last equity point before the period
+    source_document: equity
+    source_key: books.<book>[].equity, with summary books.<book>.start_equity
+    direction: up
+    guardrail_limit: null
+  - name: trades
+    role: input
+    formula: sum of trades over the daily rows in the period
+    source_document: daily
+    source_key: books.<book>[].trades
+    direction: up
+    guardrail_limit: null
+  - name: win_rate_pct
+    role: input
+    formula: 100 × trade rows with pnl_usdt above 0 ÷ trade rows
+    source_document: trades
+    source_key: rows[].pnl_usdt
+    direction: up
+    guardrail_limit: null
+  - name: profit_factor
+    role: input
+    formula: sum of pnl_usdt above 0 ÷ absolute sum of pnl_usdt below 0
+    source_document: trades
+    source_key: rows[].pnl_usdt
+    direction: up
+    guardrail_limit: null
+  - name: avg_win_usdt
+    role: input
+    formula: mean pnl_usdt of trade rows with pnl_usdt above 0
+    source_document: trades
+    source_key: rows[].pnl_usdt
+    direction: up
+    guardrail_limit: null
+  - name: avg_loss_usdt
+    role: input
+    formula: mean pnl_usdt of trade rows with pnl_usdt below 0
+    source_document: trades
+    source_key: rows[].pnl_usdt
+    direction: up
+    guardrail_limit: null
+  - name: avg_pct_margin
+    role: input
+    formula: mean pct_margin of trade rows
+    source_document: trades
+    source_key: rows[].pct_margin
+    direction: up
+    guardrail_limit: null
+  - name: closed_today_usdt
+    role: input
+    formula: pnl_usdt of the daily row dated on the as_of day, 0 when there is none
+    source_document: daily
+    source_key: books.<book>[].pnl_usdt
+    direction: up
+    guardrail_limit: null
+  - name: closed_today_pct
+    role: input
+    formula: 100 × closed_today_usdt ÷ (last equity point − closed_today_usdt)
+    source_document: daily
+    source_key: books.<book>[].pnl_usdt, with equity books.<book>[].equity
+    direction: up
+    guardrail_limit: null
+  - name: max_dd_pct
+    role: guardrail
+    formula: largest 100 × (running peak − equity) ÷ running peak over the equity points of the period
+    source_document: equity
+    source_key: books.<book>[].equity
+    direction: down
+    guardrail_limit: 15
+  - name: max_dd_usdt
+    role: guardrail
+    formula: largest running peak − equity over the equity points of the period
+    source_document: equity
+    source_key: books.<book>[].equity
+    direction: down
+    guardrail_limit: 150
+  - name: adjusted_share_pct
+    role: guardrail
+    formula: 100 × trade rows with adjusted true ÷ trade rows
+    source_document: trades
+    source_key: rows[].adjusted
+    direction: down
+    guardrail_limit: 10
+  - name: high_leverage_share_pct
+    role: guardrail
+    formula: 100 × trade rows with leverage above 25 ÷ trade rows
+    source_document: trades
+    source_key: rows[].leverage
+    direction: down
+    guardrail_limit: 25
+  - name: freshness_minutes
+    role: guardrail
+    formula: minutes from summary as_of to the time of the check
+    source_document: summary
+    source_key: as_of
+    direction: down
+    guardrail_limit: 30
+  - name: listing_completeness_pct
+    role: guardrail
+    formula: 100 × trade rows ÷ (summary trades − equity points later than as_of minus delay_minutes)
+    source_document: trades
+    source_key: rows[], with summary books.<book>.trades, equity books.<book>[].t and trades delay_minutes
+    direction: up
+    guardrail_limit: 95
+  - name: visits_per_day
+    role: site health
+    formula: mean visits per day over the last 14 days from the Cloudflare Web Analytics API
+    source_document: traffic
+    source_key: visits_per_day
+    direction: up
+    guardrail_limit: null
+  - name: page_load_p75_ms
+    role: site health
+    formula: 75th percentile of page load time over the last 14 days from the Cloudflare Web Analytics API
+    source_document: traffic
+    source_key: page_load_p75_ms
+    direction: down
+    guardrail_limit: 3000

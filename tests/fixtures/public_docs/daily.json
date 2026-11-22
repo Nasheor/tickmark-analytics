@@ -1,0 +1,493 @@
+{
+  "as_of": "2026-11-20T13:00:00Z",
+  "synthetic": true,
+  "note": "fixture, made-up numbers",
+  "books": {
+    "all": [
+      {
+        "date": "2026-11-01",
+        "pnl_usdt": 7.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1007.5
+      },
+      {
+        "date": "2026-11-02",
+        "pnl_usdt": -2.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1005.5
+      },
+      {
+        "date": "2026-11-03",
+        "pnl_usdt": 17.0,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "equity_close": 1022.5
+      },
+      {
+        "date": "2026-11-04",
+        "pnl_usdt": 3.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1025.5
+      },
+      {
+        "date": "2026-11-05",
+        "pnl_usdt": -5.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1020.0
+      },
+      {
+        "date": "2026-11-06",
+        "pnl_usdt": 7.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1027.5
+      },
+      {
+        "date": "2026-11-07",
+        "pnl_usdt": -2.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1025.5
+      },
+      {
+        "date": "2026-11-08",
+        "pnl_usdt": 17.0,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "equity_close": 1042.5
+      },
+      {
+        "date": "2026-11-09",
+        "pnl_usdt": 3.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1045.5
+      },
+      {
+        "date": "2026-11-10",
+        "pnl_usdt": -5.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1040.0
+      },
+      {
+        "date": "2026-11-11",
+        "pnl_usdt": 7.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1047.5
+      },
+      {
+        "date": "2026-11-12",
+        "pnl_usdt": -2.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1045.5
+      },
+      {
+        "date": "2026-11-13",
+        "pnl_usdt": 17.0,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "equity_close": 1062.5
+      },
+      {
+        "date": "2026-11-14",
+        "pnl_usdt": 3.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1065.5
+      },
+      {
+        "date": "2026-11-15",
+        "pnl_usdt": -5.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1060.0
+      },
+      {
+        "date": "2026-11-16",
+        "pnl_usdt": 7.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1067.5
+      },
+      {
+        "date": "2026-11-17",
+        "pnl_usdt": -2.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1065.5
+      },
+      {
+        "date": "2026-11-18",
+        "pnl_usdt": 17.0,
+        "trades": 2,
+        "wins": 2,
+        "losses": 0,
+        "equity_close": 1082.5
+      },
+      {
+        "date": "2026-11-19",
+        "pnl_usdt": 3.0,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1085.5
+      },
+      {
+        "date": "2026-11-20",
+        "pnl_usdt": -5.5,
+        "trades": 2,
+        "wins": 1,
+        "losses": 1,
+        "equity_close": 1080.0
+      }
+    ],
+    "book_a": [
+      {
+        "date": "2026-11-01",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 512.5
+      },
+      {
+        "date": "2026-11-02",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 520.5
+      },
+      {
+        "date": "2026-11-03",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 525.0
+      },
+      {
+        "date": "2026-11-04",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 520.0
+      },
+      {
+        "date": "2026-11-05",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 510.0
+      },
+      {
+        "date": "2026-11-06",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 522.5
+      },
+      {
+        "date": "2026-11-07",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 530.5
+      },
+      {
+        "date": "2026-11-08",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 535.0
+      },
+      {
+        "date": "2026-11-09",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 530.0
+      },
+      {
+        "date": "2026-11-10",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 520.0
+      },
+      {
+        "date": "2026-11-11",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 532.5
+      },
+      {
+        "date": "2026-11-12",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 540.5
+      },
+      {
+        "date": "2026-11-13",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 545.0
+      },
+      {
+        "date": "2026-11-14",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 540.0
+      },
+      {
+        "date": "2026-11-15",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 530.0
+      },
+      {
+        "date": "2026-11-16",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 542.5
+      },
+      {
+        "date": "2026-11-17",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 550.5
+      },
+      {
+        "date": "2026-11-18",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 555.0
+      },
+      {
+        "date": "2026-11-19",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 550.0
+      },
+      {
+        "date": "2026-11-20",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 540.0
+      }
+    ],
+    "book_b": [
+      {
+        "date": "2026-11-01",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 495.0
+      },
+      {
+        "date": "2026-11-02",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 485.0
+      },
+      {
+        "date": "2026-11-03",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 497.5
+      },
+      {
+        "date": "2026-11-04",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 505.5
+      },
+      {
+        "date": "2026-11-05",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 510.0
+      },
+      {
+        "date": "2026-11-06",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 505.0
+      },
+      {
+        "date": "2026-11-07",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 495.0
+      },
+      {
+        "date": "2026-11-08",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 507.5
+      },
+      {
+        "date": "2026-11-09",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 515.5
+      },
+      {
+        "date": "2026-11-10",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 520.0
+      },
+      {
+        "date": "2026-11-11",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 515.0
+      },
+      {
+        "date": "2026-11-12",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 505.0
+      },
+      {
+        "date": "2026-11-13",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 517.5
+      },
+      {
+        "date": "2026-11-14",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 525.5
+      },
+      {
+        "date": "2026-11-15",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 530.0
+      },
+      {
+        "date": "2026-11-16",
+        "pnl_usdt": -5.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 525.0
+      },
+      {
+        "date": "2026-11-17",
+        "pnl_usdt": -10.0,
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "equity_close": 515.0
+      },
+      {
+        "date": "2026-11-18",
+        "pnl_usdt": 12.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 527.5
+      },
+      {
+        "date": "2026-11-19",
+        "pnl_usdt": 8.0,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 535.5
+      },
+      {
+        "date": "2026-11-20",
+        "pnl_usdt": 4.5,
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "equity_close": 540.0
+      }
+    ]
+  }
+}

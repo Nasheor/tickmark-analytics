@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-11-20T13:00:00Z",
+  "synthetic": true,
+  "note": "fixture, made-up numbers",
+  "rows": [
+    {
+      "name": "epoch 1",
+      "start": "2026-11-01",
+      "end": "2026-11-10"
+    },
+    {
+      "name": "epoch 2",
+      "start": "2026-11-11",
+      "end": null
+    }
+  ]
+}

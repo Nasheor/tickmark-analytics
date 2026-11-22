@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Pre-registered A/B test design with a sequential read-out, proven on the Upworthy archive, and a metric tree with a dashboard for tickmarklabs.io"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "Avinash Nagarajan" }]
 dependencies = [
     "numpy==2.5.5",

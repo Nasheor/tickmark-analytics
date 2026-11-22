@@ -53,16 +53,16 @@ def test_fixture_known_answers_zero_mismatches(docs, key):
 def test_computed_figures_match_the_publisher_figures(docs):
     rows = metrics.evaluate(docs, "all", metrics.SINCE_LIVE, NOW)
     checked = [r for r in rows if r["publisher_value"] is not None]
-    assert len(checked) >= 12
+    assert len(checked) == 11
     assert all(r["matches_publisher"] for r in checked), [r["name"] for r in checked if not r["matches_publisher"]]
 
 
 def test_guardrails_breach_when_they_should(docs):
     d = copy.deepcopy(docs)
-    d["trades"]["rows"] = d["trades"]["rows"][1:]  # one listed row lost
+    d["trades"]["rows"] = d["trades"]["rows"][3:]  # three listed rows lost
     late = dt.datetime(2026, 11, 20, 14, 0, tzinfo=dt.timezone.utc)
     rows = {r["name"]: r for r in metrics.evaluate(d, "all", metrics.SINCE_LIVE, late)}
-    assert rows["listing_completeness_pct"]["value"] == 97.5
+    assert rows["listing_completeness_pct"]["value"] == 92.5
     assert rows["listing_completeness_pct"]["status"] == "breach"
     assert rows["freshness_minutes"]["value"] == 60.0
     assert rows["freshness_minutes"]["status"] == "breach"

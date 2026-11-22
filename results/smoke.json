@@ -1,0 +1,14 @@
+{
+  "smoke_ok": "yes",
+  "boundary": [
+    4.8769,
+    3.357,
+    2.6803,
+    2.2898,
+    2.031
+  ],
+  "sample_tests": 200,
+  "sample_false_positive_rate": 0.045,
+  "sample_detection_rate": 0.81,
+  "readme_numbers": 41
+}

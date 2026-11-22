@@ -85,7 +85,7 @@ def _design_checks(expl: pd.DataFrame, b: np.ndarray) -> dict:
     first_look_clicks = np.minimum(t.c_a, t.c_b) / 5
     return {
         "split": "exploratory",
-        "tests_two_packages_min_1000": int(len(t)),
+        "tests_two_packages_min_1000": len(t),
         "median_impressions_per_package": float(np.median(np.r_[t.n_a, t.n_b])),
         "median_click_rate": round(float(np.median(rate)), 5),
         "share_tests_with_5_clicks_per_arm_at_look_1": round(float(np.mean(first_look_clicks >= 5)), 4),
@@ -239,7 +239,7 @@ def variance_reduction(tests: pd.DataFrame, expl: pd.DataFrame, rng: np.random.G
             "variance_reduction_cross_fitted_pct": round(100 * red, 2),
         })
     return {
-        "tests": int(len(tests)),
+        "tests": len(tests),
         "unblocked_estimate_pp": round(100 * float(pb_all - pa_all), 4),
         "blocked_estimate_pp": round(100 * est_blocked, 4),
         "unblocked_variance": float(var_unblocked),

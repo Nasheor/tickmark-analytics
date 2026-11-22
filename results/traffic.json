@@ -25,6 +25,6 @@
   "days_to_sample_size": 11087.3,
   "feasible_within_90_days": false,
   "baseline_note": "not measured (beacon data on 1 of 14 days, 0 trades views), planning value 0.1 used",
-  "statement": "0.71 visits per day measured over 2026-11-08 to 2026-11-21 (10 visits, beacon data on 1 of 14 days). 11087.3 days to reach 3936 visits per arm, not feasible at current traffic.",
+  "statement": "0.71 visits per day measured over 2026-11-08 to 2026-11-21 (10 visits, beacon data on 1 of 14 days). 11,087.3 days to reach 3,936 visits per arm, not feasible at current traffic.",
   "checked_on": "2026-11-22"
 }

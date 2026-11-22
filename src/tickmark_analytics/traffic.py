@@ -67,7 +67,7 @@ query Perf($account: string!, $start: Date!, $end: Date!) {
 
 
 def window(today: dt.date | None = None) -> tuple[str, str]:
-    today = today or dt.datetime.now(dt.timezone.utc).date()
+    today = today or dt.datetime.now(dt.UTC).date()
     end = today - dt.timedelta(days=1)
     start = end - dt.timedelta(days=WINDOW_DAYS - 1)
     return start.isoformat(), end.isoformat()
@@ -142,9 +142,9 @@ def measure(token: str | None, account: str | None, today: dt.date | None = None
                           f"planning value {power.P0_PLANNING} used"),
         "statement": (f"{out['visits_per_day']} visits per day measured over {start} to {end} ({visits} visits, "
                       f"beacon data on {days_with_data} of {WINDOW_DAYS} days). "
-                      + (f"{round(days, 1)} days to reach {d.n_per_arm} visits per arm."
+                      + (f"{days:,.1f} days to reach {d.n_per_arm:,} visits per arm."
                          if days is not None and days <= DEFERRAL_DAYS else
-                         f"{round(days, 1)} days to reach {d.n_per_arm} visits per arm, not feasible at current traffic.")),
+                         f"{days:,.1f} days to reach {d.n_per_arm:,} visits per arm, not feasible at current traffic.")),
     })
     return out
 
@@ -152,7 +152,7 @@ def measure(token: str | None, account: str | None, today: dt.date | None = None
 def run(out_path: Path = OUT) -> dict:
     load_dotenv(ROOT.parent / ".env", override=False)
     res = measure(os.environ.get("CF_ANALYTICS_TOKEN"), os.environ.get("CF_ACCOUNT_ID"))
-    res["checked_on"] = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    res["checked_on"] = dt.datetime.now(dt.UTC).date().isoformat()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with out_path.open("w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(res, indent=2) + "\n")

@@ -29,7 +29,7 @@ No model is trained in this repository, so "Training allowed" is not needed anyw
 
 | Item | Source URL | Licence (text or link) | Training allowed | Redistribution allowed | Checked on | Notes |
 |---|---|---|---|---|---|---|
-| Lan-DeMets O'Brien-Fleming boundary values, 5 equally spaced looks, two-sided 0.05 (4.877, 3.357, 2.680, 2.290, 2.031) | Lan and DeMets (1983), Biometrika 70(3), 659 to 663; values as printed by the R package `ldbounds` example for `bounds(t = c(0.2, 0.4, 0.6, 0.8, 1), iuse = c(1, 1), alpha = c(0.025, 0.025))` | Facts from a paper, quoted as five numbers | not applicable | yes (numbers only) | 2026-11-22 | Used only as test targets. |
+| Lan-DeMets O'Brien-Fleming boundary values, 5 equally spaced looks, two-sided 0.05 (4.877, 3.357, 2.680, 2.290, 2.031) | Lan and DeMets (1983), Biometrika 70(3), 659 to 663, with the values as printed by the R package `ldbounds` example for `bounds(t = c(0.2, 0.4, 0.6, 0.8, 1), iuse = c(1, 1), alpha = c(0.025, 0.025))` | Facts from a paper, quoted as five numbers | not applicable | yes (numbers only) | 2026-11-22 | Used only as test targets. |
 | Classic O'Brien-Fleming constant for 5 looks, two-sided 0.05 (C = 2.040) and the maximum sample-size inflation factor at power 0.80 (R = 1.028) | Jennison and Turnbull (2000), Group Sequential Methods with Applications to Clinical Trials, Table 2.3 | Facts from a book, quoted as two numbers | not applicable | yes (numbers only) | 2026-11-22 | Used only as test targets. |
 
 ## Packages

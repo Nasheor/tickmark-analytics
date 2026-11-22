@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import yaml
 
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 METRICS_YAML = ROOT / "metrics.yaml"
 SINCE_LIVE = "since live_since"
 
-REGISTRY: dict[str, Callable[["Context"], float | None]] = {}
+REGISTRY: dict[str, Callable[[Context], float | None]] = {}
 
 
 def metric(name: str):
@@ -193,7 +194,7 @@ def high_leverage_share_pct(ctx: Context) -> float | None:
 
 @metric("freshness_minutes")
 def freshness_minutes(ctx: Context) -> float:
-    now = ctx.now or dt.datetime.now(dt.timezone.utc)
+    now = ctx.now or dt.datetime.now(dt.UTC)
     return (now - _ts(ctx.docs["summary"]["as_of"])).total_seconds() / 60
 
 

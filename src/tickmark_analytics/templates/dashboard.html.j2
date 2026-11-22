@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickmark record metrics</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 1.5rem auto; max-width: 70rem; padding: 0 1rem; color: #1b1b1b; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+  .mode { background: #fff4d6; border: 1px solid #e0c060; padding: 0.4rem 0.7rem; display: inline-block; }
+  .ns { font-size: 1.1rem; margin: 0.8rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+  th, td { border-bottom: 1px solid #ddd; padding: 0.3rem 0.4rem; text-align: left; vertical-align: top; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: #1b6e2a; } .breach { color: #a3231a; font-weight: 600; } .nodata, .reported { color: #666; }
+  .chart { display: none; } .chart.on { display: block; }
+  footer { margin-top: 2rem; font-size: 0.8rem; color: #555; }
+  code { font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<h1>Tickmark record metrics</h1>
+<p class="mode">Mode: {{ mode }}. Record as of {{ as_of }}, checked at {{ checked_at }}.</p>
+<p class="ns">North star: <strong>{{ north_star.name }}</strong> of the <strong>all</strong> book since live_since = <strong id="ns-value">{{ north_star.value }}</strong> %</p>
+
+<label>Book <select id="book">{% for b in books %}<option value="{{ b }}"{% if first.startswith(b ~ '|') %} selected{% endif %}>{{ b }}</option>{% endfor %}</select></label>
+<label>Period <select id="period">{% for p in periods %}<option value="{{ p }}">{{ p }}</option>{% endfor %}</select></label>
+
+<h2>Equity and drawdown</h2>
+{% for key, svg in charts.items() %}<div class="chart{% if key == first %} on{% endif %}" data-key="{{ key }}">{{ svg | safe }}</div>
+{% endfor %}
+<h2>Guardrails</h2>
+<table id="guardrails"><thead><tr><th>Metric</th><th>Value</th><th>Limit</th><th>Status</th></tr></thead><tbody>
+{% for m in first_view.metrics if m.role in ("guardrail", "site health") %}<tr><td>{{ m.name }}</td><td class="num">{{ m.value if m.value is not none else "" }}</td><td class="num">{{ m.guardrail_limit if m.guardrail_limit is not none else "" }}</td><td class="{{ m.status | replace(' ', '') }}">{{ m.status }}</td></tr>
+{% endfor %}</tbody></table>
+<p>{{ traffic_note }}</p>
+
+<h2>Metric tree</h2>
+<table id="tree"><thead><tr><th>Metric</th><th>Role</th><th>Formula</th><th>Source</th><th>Value</th><th>Publisher figure</th><th>Limit</th><th>Status</th></tr></thead><tbody>
+{% for m in first_view.metrics %}<tr><td>{{ m.name }}</td><td>{{ m.role }}</td><td>{{ m.formula }}</td><td><code>{{ m.source_document }}: {{ m.source_key }}</code></td><td class="num">{{ m.value if m.value is not none else "" }}</td><td class="num">{{ m.publisher_value if m.publisher_value is not none else "" }}</td><td class="num">{{ m.guardrail_limit if m.guardrail_limit is not none else "" }}</td><td class="{{ m.status | replace(' ', '') }}">{{ m.status }}</td></tr>
+{% endfor %}</tbody></table>
+
+<h2>Daily</h2>
+<table id="daily"><thead><tr><th>Date</th><th>PnL, USDT</th><th>Trades</th><th>Wins</th><th>Losses</th><th>Equity at close</th></tr></thead><tbody>
+{% for d in first_view.daily %}<tr><td>{{ d.date }}</td><td class="num">{{ d.pnl_usdt }}</td><td class="num">{{ d.trades }}</td><td class="num">{{ d.wins }}</td><td class="num">{{ d.losses }}</td><td class="num">{{ d.equity_close }}</td></tr>
+{% endfor %}</tbody></table>
+
+<script type="application/json" id="data">{{ payload | safe }}</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById("data").textContent).views;
+  var book = document.getElementById("book"), period = document.getElementById("period");
+  function cell(v, cls) { var td = document.createElement("td"); td.textContent = (v === null || v === undefined) ? "" : String(v); if (cls) td.className = cls; return td; }
+  function fill(id, rows, cols) {
+    var tb = document.querySelector("#" + id + " tbody"); tb.textContent = "";
+    rows.forEach(function (r) { var tr = document.createElement("tr"); cols.forEach(function (c) { tr.appendChild(cell(c[0](r), c[1] ? c[1](r) : "")); }); tb.appendChild(tr); });
+  }
+  function show() {
+    var key = book.value + "|" + period.value, v = data[key];
+    if (!v) return;
+    var st = function (r) { return r.status.replace(" ", ""); };
+    fill("tree", v.metrics, [[function (r) { return r.name; }], [function (r) { return r.role; }], [function (r) { return r.formula; }],
+      [function (r) { return r.source_document + ": " + r.source_key; }], [function (r) { return r.value; }, function () { return "num"; }],
+      [function (r) { return r.publisher_value; }, function () { return "num"; }], [function (r) { return r.guardrail_limit; }, function () { return "num"; }],
+      [function (r) { return r.status; }, st]]);
+    fill("guardrails", v.metrics.filter(function (r) { return r.role === "guardrail" || r.role === "site health"; }),
+      [[function (r) { return r.name; }], [function (r) { return r.value; }, function () { return "num"; }],
+       [function (r) { return r.guardrail_limit; }, function () { return "num"; }], [function (r) { return r.status; }, st]]);
+    fill("daily", v.daily, [[function (d) { return d.date; }], [function (d) { return d.pnl_usdt; }, function () { return "num"; }],
+      [function (d) { return d.trades; }, function () { return "num"; }], [function (d) { return d.wins; }, function () { return "num"; }],
+      [function (d) { return d.losses; }, function () { return "num"; }], [function (d) { return d.equity_close; }, function () { return "num"; }]]);
+    document.querySelectorAll(".chart").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-key") === key); });
+  }
+  book.addEventListener("change", show); period.addEventListener("change", show);
+})();
+</script>
+<footer>
+<p>Every number on this page is computed by <code>src/tickmark_analytics/metrics.py</code> from the definitions in <code>metrics.yaml</code>.</p>
+<p>metrics.yaml sha256: <code id="yaml-sha256">{{ yaml_sha256 }}</code>. tickmark-analytics {{ version }}.</p>
+</footer>
+</body>
+</html>

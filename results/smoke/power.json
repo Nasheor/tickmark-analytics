@@ -1,0 +1,24 @@
+{
+  "licence": "Derived from the Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole 2021, Scientific Data 8, 195), CC BY 4.0, https://upworthy.natematias.com/",
+  "seed": 20261122,
+  "boundary": [
+    4.8769,
+    3.357,
+    2.6803,
+    2.2898,
+    2.031
+  ],
+  "replicates": 200,
+  "method": "binomial replicates at the design's n per arm for the baseline rate of a randomly drawn confirmatory test, arm B at 1.2 times that rate",
+  "mde_relative": 0.2,
+  "detection_rate": 0.81,
+  "detection_ci95": [
+    0.75,
+    0.8583
+  ],
+  "target_power": 0.8,
+  "median_n_per_arm_planned": 27608,
+  "mean_information_at_stop": 0.806,
+  "detection_rate_at_archive_n": 0.27,
+  "median_n_per_arm_archive": 3590
+}

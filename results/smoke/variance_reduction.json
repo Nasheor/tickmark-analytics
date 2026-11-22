@@ -1,0 +1,30 @@
+{
+  "licence": "Derived from the Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole 2021, Scientific Data 8, 195), CC BY 4.0, https://upworthy.natematias.com/",
+  "seed": 20261122,
+  "boundary": [
+    4.8769,
+    3.357,
+    2.6803,
+    2.2898,
+    2.031
+  ],
+  "tests": 200,
+  "unblocked_estimate_pp": -0.0528,
+  "blocked_estimate_pp": -0.0501,
+  "unblocked_variance": 4.051604984755837e-08,
+  "blocked_variance": 4.0192727867179596e-08,
+  "blocked_variance_ratio": 0.992,
+  "cuped": {
+    "matched_tests": 48,
+    "covariate": "exploratory click rate of headline B minus headline A (headlines with 1,000 impressions or more)",
+    "outcome": "confirmatory click-rate difference B minus A per test",
+    "correlation": 0.0843,
+    "theta_in_sample": 0.2626,
+    "theta_cross_fitted": [
+      -0.3218,
+      0.3888
+    ],
+    "variance_reduction_in_sample_pct": 0.71,
+    "variance_reduction_cross_fitted_pct": -3.5
+  }
+}

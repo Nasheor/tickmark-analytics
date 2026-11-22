@@ -1,0 +1,30 @@
+{
+  "api_queried": true,
+  "source": "Cloudflare GraphQL Analytics API, rumPageloadEventsAdaptiveGroups, account scope",
+  "date_range": [
+    "2026-11-08",
+    "2026-11-21"
+  ],
+  "window_days": 14,
+  "page_loads_total": 10,
+  "visits_total": 10,
+  "days_with_data": 1,
+  "dates_with_data": [
+    "2026-11-20"
+  ],
+  "hosts": [
+    "tickmarklabs.io"
+  ],
+  "visits_per_day": 0.71,
+  "status": "measured",
+  "trades_views_total": 0,
+  "baseline_p0_measured": 0.0,
+  "baseline_p0_used": 0.1,
+  "page_load_p75_ms": null,
+  "n_per_arm": 3936,
+  "days_to_sample_size": 11087.3,
+  "feasible_within_90_days": false,
+  "baseline_note": "not measured (beacon data on 1 of 14 days, 0 trades views), planning value 0.1 used",
+  "statement": "0.71 visits per day measured over 2026-11-08 to 2026-11-21 (10 visits, beacon data on 1 of 14 days). 11087.3 days to reach 3936 visits per arm, not feasible at current traffic.",
+  "checked_on": "2026-11-22"
+}

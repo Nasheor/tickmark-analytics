@@ -90,6 +90,14 @@ Open `site/dashboard.html` in a browser. It is one static file with the metric t
 
 `patches/README.md` describes the two changes Avinash applies to the live site: the Cloudflare Web Analytics beacon in the page head, and the two Cloudflare hosts in the Content-Security-Policy (`script-src 'self' https://static.cloudflareinsights.com` and `connect-src 'self' https://cloudflareinsights.com`). `python -m tickmark_analytics patches` generates the unified diffs from the two site files on disk. The patch files are not in the repository yet, because the build session could not read the site files. The live test also needs the arm and the conversion to be visible as paths, which `patches/README.md` describes for the front end.
 
+## Requirements
+
+- Python 3.11 or newer and git.
+- The commands below are written for Windows (`.venv\Scripts\`). On Linux or macOS use `.venv/bin/` instead.
+- Every dependency is pinned in `pyproject.toml`, and `requirements.lock` records the full resolved set.
+- No key for the tests, the smoke run or the full run. The Upworthy files are downloaded from OSF on first use.
+- Only the `traffic` command needs a key: a read-only Cloudflare Analytics token and account id, named in `.env.example`.
+
 ## How to run
 
 ```
@@ -118,6 +126,32 @@ Boundaries come from recursive numerical integration of the score process (Armit
 - The metric formulas follow the field names of the publisher's allowlist as named in the build spec. They have not been checked against the publisher's own formulas, and the guardrail limits are proposals.
 - Cloudflare Web Analytics reports counts per path, not individual visits, so the primary metric is a ratio of counts.
 
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `experiments/` | The pre-registration, its amendment, the read-out template and the fixture read-out |
+| `src/tickmark_analytics/boundary.py`, `power.py`, `sequential.py` | The group-sequential boundaries, the sample size and the five-look procedure |
+| `src/tickmark_analytics/upworthy.py`, `download.py` | The proof of the design on the Upworthy archive and the download of its files |
+| `src/tickmark_analytics/readout.py`, `traffic.py` | The read-out memo and the traffic statement from the Cloudflare API |
+| `metrics.yaml`, `src/tickmark_analytics/metrics.py` | The metric definitions and the only module with their formulas |
+| `src/tickmark_analytics/dashboard.py`, `site/dashboard.html` | The dashboard renderer and the rendered static page |
+| `src/tickmark_analytics/patches.py`, `patches/` | The generator of the two site patches and the notes on applying them |
+| `src/tickmark_analytics/readme.py` | The generator of this README from `results/` |
+| `src/tickmark_analytics/__main__.py` | The command line: `smoke`, `full`, `readout`, `traffic`, `dashboard`, `patches`, `readme` |
+| `docs/metric_tree.md` | The metric tree drawn and explained |
+| `results/` | The JSON files behind every number in this README |
+| `tests/` | The test suite with its synthetic fixtures |
+| `LICENCE_CHECK.md` | Source, licence and permitted use of every outside input |
+
+## Tests
+
+`python -m pytest` needs no key. The suite covers the smoke run, the boundaries against published values, the pre-registration hashes and their order in the git history, every metric against hand-worked fixture answers, the dashboard, the patch generator on stand-in files, the traffic parser, the archive results, the absence of key-like strings, and every number in this README against `results/*.json`.
+
 ## Licence
 
 MIT, Avinash Nagarajan.
+
+## Author
+
+Avinash Nagarajan ([github.com/Nasheor](https://github.com/Nasheor)). Questions and bug reports are welcome through the issue tracker of this repository.
